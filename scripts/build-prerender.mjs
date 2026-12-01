@@ -40,7 +40,7 @@ export function buildPrerender(requested, env = process.env) {
   const result = spawnSync(process.execPath,
     ['scripts/build-prototype.mjs', '--target', plan.target, '--output', plan.output], { stdio: 'inherit', env })
   if (result.error || result.status !== 0) throw Error('Prerender build failed: ' + (result.error?.message || result.status))
-  console.log(`${plan.target} prerender complete: ${plan.output} (31 public routes).`)
+  console.log(`${plan.target} prerender complete: ${plan.output} (32 public routes).`)
   return plan
 }
 

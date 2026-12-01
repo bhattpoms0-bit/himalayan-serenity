@@ -126,11 +126,11 @@ for (const [path, source, heading] of expected) {
   })
 }
 
-test('all 31 sitemap pages are prerendered using the expanded approved architecture', async () => {
+test('all 32 sitemap pages are prerendered using the expanded approved architecture', async () => {
   const xml = readFileSync('public/sitemap.xml', 'utf8')
   const paths = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => new URL(m[1]).pathname)
-  assert.equal(paths.length, 31)
-  assert.equal(new Set(paths).size, 31)
+  assert.equal(paths.length, 32)
+  assert.equal(new Set(paths).size, 32)
   let snapshots = 0
   for (const path of paths) {
     const response = await fetch(base + path)
@@ -139,7 +139,7 @@ test('all 31 sitemap pages are prerendered using the expanded approved architect
     if (html.includes('id="prerender-content"')) snapshots++
     assert.equal(html.includes('id="prerender-content"'), prototypePaths.includes(path), path)
   }
-  assert.equal(snapshots, 31)
+  assert.equal(snapshots, 32)
   assert.ok(existsSync('dist-prototype/blog/index.html'))
 })
 

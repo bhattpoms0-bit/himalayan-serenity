@@ -55,8 +55,8 @@ for (const target of targets) {
       row.result = 'PASS'
     })
   }
-  test(`${target.name}: 31 unique documents; all emitted local navigation/assets exist`, async () => {
-    assert.equal(target.metadata.length, 31); assert.equal(new Set(target.metadata.map(item => item.path)).size, 31)
+  test(`${target.name}: 32 unique documents; all emitted local navigation/assets exist`, async () => {
+    assert.equal(target.metadata.length, 32); assert.equal(new Set(target.metadata.map(item => item.path)).size, 32)
     const paths = new Set()
     for (const page of inventory) for (const match of document(target.output, page.path).matchAll(/(?:href|src)="(\/[^"#]*)"/g)) paths.add(decode(match[1]))
     for (const path of paths) assert.equal((await fetch(target.base + path, { redirect: 'manual' })).status, 200, path)
@@ -90,7 +90,7 @@ test('Preview and Production preserve the same approved metadata, content and as
     assert.deepEqual(tags(prod, 'script').map(tag => tag.src).filter(Boolean), tags(prev, 'script').map(tag => tag.src).filter(Boolean))
   }
 })
-test('verified Vercel Production rebuild after Preview has 31 indexable documents and no inherited marker', () => {
+test('verified Vercel Production rebuild after Preview has 32 indexable documents and no inherited marker', () => {
   for (const page of inventory) {
     const html = document('dist-vercel', page.path)
     assert.deepEqual(tags(html, 'meta').filter(tag => tag.name === 'robots').map(tag => tag.content), ['index, follow'])

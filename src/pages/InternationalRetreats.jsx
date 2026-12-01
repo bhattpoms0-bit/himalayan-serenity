@@ -84,6 +84,17 @@ const RETREAT_CARDS = [
     cardImg:    '/images/retreats/borderlands/kumaon-himalaya-luxury-retreat-sunrise-view.webp',
     cardImgAlt: 'Kumaon Himalaya luxury retreat sunrise view, Borderlands of the Himalaya cultural journey',
   },
+  {
+    badge: 'Upcoming · Nepal',
+    badgeClass: 'bg-brand-gold/15 text-brand-gold-light',
+    title: 'Nepal — The Art of Inner Harmony',
+    meta: '7 Days / 6 Nights · Kathmandu & Pokhara · Proposed group: 6–10 guests',
+    highlights: 'Wellness, living culture and mindful creativity. Dates and pricing unconfirmed; no departure is guaranteed. Interest registration is not a booking and reserves no place. No payment required.',
+    price: 'Register Your Interest',
+    cardImg: '/images/retreats/nepal/phewa-lake-768.webp',
+    cardImgAlt: 'Colourful boats on Phewa Lake with wooded hills and Himalayan peaks beyond.',
+    href: '/retreats/nepal-inner-harmony',
+  },
 ]
 
 export default function InternationalRetreats() {
@@ -262,7 +273,7 @@ export default function InternationalRetreats() {
       {/* ── SECTION 3 — RETREAT CARDS ────────────────────────────────────── */}
       <section id="retreats" className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 py-20">
         <p className="text-[#1D9E75] text-xs uppercase tracking-widest mb-2">Our Retreats</p>
-        <h2 className="font-serif text-[#f0ece4] text-3xl leading-snug mb-4">Four Himalayan Journeys. Find the One for You.</h2>
+        <h2 className="font-serif text-[#f0ece4] text-3xl leading-snug mb-4">Himalayan Journeys. Find the One for You.</h2>
         <p className="max-w-3xl text-[#f0ece4]/75 text-base leading-7 mb-8">
           Compare our wellness, women-focused cultural, digital detox and Himalayan heritage experiences across Kumaon.
         </p>

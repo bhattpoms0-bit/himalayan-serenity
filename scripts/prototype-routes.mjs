@@ -52,7 +52,7 @@ export function readRouting() {
 export function readInventory() {
   const xml = readFileSync(new URL('public/sitemap.xml', projectRoot), 'utf8')
   const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1])
-  if (urls.length !== 31 || new Set(urls).size !== 31) throw Error('Expected exactly 31 unique sitemap URLs')
+  if (urls.length !== 32 || new Set(urls).size !== 32) throw Error('Expected exactly 32 unique sitemap URLs')
   const routing = readRouting()
   return urls.map(value => {
     const url = new URL(value)

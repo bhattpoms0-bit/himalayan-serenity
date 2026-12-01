@@ -1,0 +1,132 @@
+Ã¯Â»Â¿.nepal-retreat { background:#0b121a; color:#f0e8d8; font-family:"DM Sans",sans-serif; }
+.nepal-retreat main { line-height:1.8; }
+.nepal-retreat h1,.nepal-retreat h2,.nepal-retreat h3 { font-family:"Playfair Display",Georgia,serif; color:#f0e8d8; line-height:1.14; }
+.nepal-retreat h1 { font-size:clamp(3rem,5.3vw,5rem); max-width:840px; margin:22px 0; letter-spacing:-.025em; }
+.nepal-retreat h2 { font-size:clamp(2.15rem,3.5vw,3.5rem); margin:12px 0 28px; max-width:850px; letter-spacing:-.015em; }
+.nepal-retreat h3 { font-size:1.65rem; margin-bottom:16px; }
+.nepal-retreat p { color:#d2cbbc; margin-bottom:20px; }
+.nepal-retreat figure { min-width:0; margin:0; }
+.nepal-retreat img { max-width:100%; }
+.nepal-retreat figcaption { color:#bcb5a8; font-size:.8125rem; line-height:1.7; margin-top:13px; }
+.nepal-wrap { width:min(1160px,calc(100% - 64px)); margin-inline:auto; }
+.nepal-section { padding-block:100px; scroll-margin-top:110px; }
+.nepal-hero { position:relative; isolation:isolate; overflow:hidden; display:flex; align-items:center; min-height:900px; padding:150px 0 76px; border-bottom:1px solid #c8a44b40; background:#0b121a; }
+.nepal-hero>picture { position:absolute; inset:0; z-index:-3; }
+.nepal-hero-photo { display:block; width:100%; height:100%; object-fit:cover; object-position:50% 48%; }
+.nepal-hero-shade { position:absolute; inset:0; z-index:-2; background:linear-gradient(90deg,rgba(6,15,24,.91),rgba(6,15,24,.72) 44%,rgba(6,15,24,.15) 85%),linear-gradient(0deg,#0b121a 0%,rgba(6,15,24,.1) 55%); }
+.nepal-hero-content { position:relative; }
+.nepal-retreat .nepal-back { color:#f0d695; font-size:.875rem; display:inline-block; margin-bottom:22px; }
+.nepal-retreat .nepal-eyebrow { color:#dcc17e; text-transform:uppercase; letter-spacing:.14em; font-size:.875rem; line-height:1.7; margin-bottom:14px; }
+.nepal-hero .nepal-eyebrow { color:#f0d695; }
+.nepal-retreat .nepal-subtitle { font-family:"Playfair Display",Georgia,serif; font-size:clamp(1.3rem,2.3vw,1.8rem); color:#ead39c; }
+.nepal-intro,.nepal-lead { max-width:730px; font-size:1.125rem; }
+.nepal-hero .nepal-intro { max-width:650px; color:#f0e8d8; }
+.nepal-meta { list-style:none; padding:0; display:flex; flex-wrap:wrap; gap:12px 25px; max-width:760px; margin:28px 0; color:#e7decb; font-size:.875rem; }
+.nepal-actions { display:flex; align-items:center; flex-wrap:wrap; gap:24px; margin:24px 0; }
+.nepal-retreat .nepal-button { display:inline-flex; justify-content:center; align-items:center; background:#c8a44b; color:#0b121a; font-size:.875rem; font-weight:700; padding:16px 28px; border:1px solid #c8a44b; border-radius:3px; line-height:1.5; min-height:48px; text-decoration:none; }
+.nepal-button:hover { background:#e8c97a; }
+.nepal-retreat .nepal-text-link { color:#f0e8d8; text-decoration:underline; text-underline-offset:6px; }
+.nepal-retreat a:focus-visible,.nepal-retreat button:focus-visible,.nepal-retreat input:focus-visible,.nepal-retreat textarea:focus-visible { outline:2px solid #e8c97a; outline-offset:5px; }
+.nepal-retreat .nepal-notice { font-size:.875rem; max-width:760px; border-left:2px solid #c8a44b; padding-left:18px; margin-top:26px; color:#d2cbbc; }
+.nepal-hero .nepal-notice { max-width:660px; color:#eee6d8; }
+.nepal-chapters { background:#0b121a; border-bottom:1px solid #c8a44b30; }
+.nepal-chapters>div { display:flex; flex-wrap:wrap; gap:18px 34px; padding-block:22px; }
+.nepal-chapters a { font-size:.875rem; color:#dcc17e; padding:5px 0; }
+.nepal-band { background:#101c27; border-block:1px solid #c8a44b25; scroll-margin-top:100px; }
+.nepal-journey-grid { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr); align-items:center; gap:85px; }
+.nepal-quiet-frame img { display:block; width:100%; aspect-ratio:4/5; object-fit:cover; object-position:center 42%; }
+.nepal-retreat .nepal-journey-photo { margin-top:64px; }
+.nepal-journey-photo img { display:block; width:100%; height:auto; }
+.nepal-route { list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:30px; padding:32px 0 0; margin-top:38px; border-top:1px solid #c8a44b50; color:#e8c97a; }
+.nepal-route span { display:block; font-size:.875rem; color:#d2cbbc; margin-top:8px; }
+.nepal-highlights { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:40px 38px; margin-top:45px; }
+.nepal-highlight-photo { display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; margin-bottom:24px; }
+.nepal-highlights article:nth-child(4) .nepal-highlight-photo { object-position:center 15%; }
+.nepal-highlights h3 { font-size:1.5rem; }
+.nepal-highlights p,.nepal-practical p { font-size:1rem; }
+.nepal-signature { display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr); align-items:center; gap:70px; }
+.nepal-signature img { display:block; width:100%; height:auto; }
+.nepal-signature>div { padding-block:30px; }
+.nepal-retreat .nepal-photo-context { font-size:.875rem; max-width:800px; }
+.nepal-days { margin-top:46px; }
+.nepal-day { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:64px; padding:60px 0; border-top:1px solid #c8a44b40; }
+.nepal-day-visual { grid-column:1; grid-row:1; }
+.nepal-day-copy { grid-column:2; grid-row:1; }
+.nepal-day:nth-child(even) .nepal-day-visual { grid-column:2; }
+.nepal-day:nth-child(even) .nepal-day-copy { grid-column:1; }
+.nepal-day-photo { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; object-position:center; }
+.nepal-day:nth-child(4) .nepal-day-photo { aspect-ratio:4/5; object-position:center 25%; }
+.nepal-day ul,.nepal-inclusions { list-style:disc; padding-left:20px; color:#d2cbbc; }
+.nepal-day li,.nepal-inclusions li { padding-left:4px; margin-bottom:11px; }
+.nepal-retreat .nepal-location { font-size:.875rem; color:#dcc17e; }
+.nepal-retreat .nepal-day-note { font-size:.875rem; color:#d2cbbc; border-left:1px solid #c8a44b80; padding-left:15px; }
+.nepal-day-meta { display:flex; flex-wrap:wrap; gap:8px 22px; font-size:.8125rem; margin-top:24px; }
+.nepal-day-meta strong { font-weight:500; color:#e8c97a; }
+.nepal-columns,.nepal-practical { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px 60px; margin-top:36px; }
+.nepal-inclusions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:60px; margin:32px 0; }
+.nepal-retreat .nepal-exclusions-title { margin-top:48px; }
+.nepal-registration { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:70px; }
+.nepal-retreat #interest { scroll-margin-top:110px; }
+.nepal-fields { border:0; padding:0; margin:0; display:grid; gap:18px; min-width:0; }
+.nepal-fields label { display:block; color:#f0e8d8; font-size:.875rem; }
+.nepal-fields input,.nepal-fields textarea { display:block; box-sizing:border-box; width:100%; min-width:0; border:1px solid #8f835f; background:#101c27; color:#f0e8d8; border-radius:3px; padding:12px; font-size:16px; margin-top:6px; }
+.nepal-fields input::placeholder { color:#bcb6aa; }
+.nepal-fields:disabled { opacity:.65; }
+.nepal-final { text-align:center; }
+.nepal-final h2 { margin-inline:auto; }
+.nepal-final .nepal-button { margin:8px 0 20px; }
+.nepal-final p:last-child { font-size:.875rem; }
+.nepal-form-result { padding:30px; border:1px solid #c8a44b60; }
+.nepal-retreat article { min-width:0; }
+@media(max-width:1000px) {
+ .nepal-journey-grid { gap:45px; }
+ .nepal-signature { gap:40px; }
+ .nepal-day { gap:35px; }
+ .nepal-registration { gap:40px; }
+}
+@media(max-width:900px) {
+ .nepal-section { padding-block:72px; }
+ .nepal-hero { min-height:850px; padding-top:130px; }
+ .nepal-hero-shade { background:linear-gradient(90deg,rgba(6,15,24,.87),rgba(6,15,24,.55)),linear-gradient(0deg,#0b121a,transparent 65%); }
+ .nepal-highlights { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .nepal-day { grid-template-columns:1fr; gap:25px; padding:42px 0; }
+ .nepal-day .nepal-day-copy,.nepal-day .nepal-day-visual,
+ .nepal-day:nth-child(even) .nepal-day-copy,.nepal-day:nth-child(even) .nepal-day-visual { grid-column:auto; grid-row:auto; }
+ .nepal-day .nepal-day-copy { order:0; }
+ .nepal-day .nepal-day-visual { order:1; }
+ .nepal-day-photo { max-height:560px; }
+ .nepal-day:nth-child(4) .nepal-day-photo { max-width:460px; max-height:none; margin-inline:auto; }
+ .nepal-registration { grid-template-columns:1fr; gap:30px; }
+}
+@media(max-width:700px) {
+ .nepal-wrap { width:calc(100% - 40px); }
+ .nepal-journey-grid,.nepal-signature { grid-template-columns:1fr; gap:30px; }
+ .nepal-quiet-frame { width:min(100%,420px); margin-inline:auto!important; }
+ .nepal-quiet-frame img { aspect-ratio:4/5; }
+ .nepal-retreat .nepal-journey-photo { margin-top:42px; }
+ .nepal-signature>div { padding-block:0; }
+ .nepal-columns,.nepal-practical,.nepal-inclusions { grid-template-columns:1fr; }
+ .nepal-route { gap:20px; grid-template-columns:1fr; }
+ .nepal-route li { padding-left:18px; border-left:1px solid #c8a44b80; }
+}
+@media(max-width:560px) {
+ .nepal-section { padding-block:54px; }
+ .nepal-hero { min-height:0; display:block; padding:120px 0 48px; }
+ .nepal-hero h1 { font-size:clamp(2.5rem,10.8vw,3.5rem); line-height:1.08; }
+ .nepal-hero .nepal-subtitle { font-size:1.3rem; }
+ .nepal-hero-photo { object-position:50% 26%; }
+ .nepal-hero-shade { background:linear-gradient(180deg,rgba(6,15,24,.38),rgba(6,15,24,.8) 34%,rgba(6,15,24,.96) 63%,#0b121a 100%); }
+ .nepal-hero .nepal-back { margin-bottom:23px; }
+ .nepal-retreat .nepal-eyebrow { font-size:.875rem; letter-spacing:.08em; }
+ .nepal-intro { font-size:1rem; }
+ .nepal-meta { display:grid; grid-template-columns:1fr; gap:7px; }
+ .nepal-actions { align-items:stretch; flex-direction:column; gap:18px; }
+ .nepal-text-link { text-align:center; }
+ .nepal-chapters>div { column-gap:24px; row-gap:12px; padding-block:20px; }
+ .nepal-highlights { grid-template-columns:1fr; gap:38px; margin-top:35px; }
+ .nepal-day { padding-block:35px; }
+ .nepal-day-photo { aspect-ratio:4/3; max-height:none; }
+ .nepal-day:nth-child(4) .nepal-day-photo { aspect-ratio:4/5; }
+ .nepal-day-meta { flex-direction:column; }
+ .nepal-final { padding-bottom:35px; }
+}
