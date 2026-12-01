@@ -113,7 +113,12 @@ test('comparison states 2026 closure and distinguishes future government KMY fro
 })
 
 test('wellness hierarchy, approved prices, routes, dates, provisional notices and programme data remain unchanged', () => {
-  for (const path of ['src/pages/Home.jsx', 'src/pages/InternationalRetreats.jsx', 'src/data/retreats.js', 'src/components/RetreatDetails.jsx', 'src/components/Hero.jsx']) assert.equal(read(path), old(path), path)
+  for (const path of ['src/pages/Home.jsx', 'src/data/retreats.js', 'src/components/RetreatDetails.jsx', 'src/components/Hero.jsx']) assert.equal(read(path), old(path), path)
+  const hubPath = 'src/pages/InternationalRetreats.jsx'
+  const hub = read(hubPath)
+  const nepalCard = /\n  \{\n    badge: 'Upcoming \u00b7 Nepal',[\s\S]*?    href: '\/retreats\/nepal-inner-harmony',\n  \},/
+  assert.equal((hub.match(new RegExp(nepalCard.source, 'g')) || []).length, 1)
+  assert.equal(hub.replace(nepalCard, '').replace('Himalayan Journeys. Find the One for You.', 'Four Himalayan Journeys. Find the One for You.'), old(hubPath), 'Only the Nepal card and accurate listing heading may change')
   for (const [path, name] of [
     ['src/pages/retreats/KumaonWellness.jsx', 'KUMAON_WELLNESS_SCHEMA'],
     ['src/pages/retreats/WomensRetreat.jsx', 'WOMENS_RETREAT_SCHEMA'],
@@ -136,7 +141,14 @@ test('wellness hierarchy, approved prices, routes, dates, provisional notices an
 })
 
 test('published C2 article copy, hero, contextual-link renderer and all shared components stay intact', () => {
-  for (const path of ['src/pages/BlogPost.jsx', 'src/components/GlobalNav.jsx', 'src/hooks/useSEO.js', 'src/App.jsx', 'public/favicon.svg']) assert.equal(read(path), old(path), path)
+  const app = read('src/App.jsx')
+  const nepalImport = "const NepalInnerHarmony = lazy(() => import('./pages/retreats/NepalInnerHarmony'))\n"
+  const nepalRoute = '          <Route path="/retreats/nepal-inner-harmony" element={<PageTransition><NepalInnerHarmony /></PageTransition>} />\n'
+  assert.equal(app.split(nepalImport).length, 2)
+  assert.equal(app.split(nepalRoute).length, 2)
+  assert.equal(app.replace(nepalImport, '').replace(nepalRoute, ''), old('src/App.jsx'), 'All existing route source remains identical')
+
+  for (const path of ['src/pages/BlogPost.jsx', 'src/components/GlobalNav.jsx', 'src/hooks/useSEO.js', 'public/favicon.svg']) assert.equal(read(path), old(path), path)
 })
 
 test('only the two corrected article listing records differ; metadata matches their dedicated pages and dates persist', async () => {

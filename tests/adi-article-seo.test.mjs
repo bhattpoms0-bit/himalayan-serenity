@@ -170,8 +170,20 @@ test('C2 remains published intact; only the authorised follow-up source and regr
   const wellnessSources = ['src/pages/retreats/KumaonWellness.jsx', 'src/pages/retreats/WomensRetreat.jsx']
   const wellnessTests = ['tests/adi-article-seo.test.mjs', 'tests/prototype-seo.check.mjs', 'tests/seo-content-consistency.test.mjs']
   const currentChanges = git('diff', '--name-only', '-z', wellnessBaseline).split('\0').filter(Boolean)
-  assert.deepEqual(currentChanges.filter(path => !wellnessTests.includes(path)).sort(), wellnessSources)
-  assert.deepEqual([...new Set([...currentChanges, ...untrackedFiles])].sort(), [...wellnessSources, ...wellnessTests])
+  // Phase N1 adds one retreat; retain historical C2 assertions and an exact scope allowlist.
+  const nepalTracked = ['public/sitemap.xml', 'scripts/build-prerender.mjs', 'scripts/build-prototype.mjs',
+    'scripts/prototype-routes.mjs', 'src/App.jsx', 'src/pages/InternationalRetreats.jsx',
+    'tests/build-environments.check.mjs', 'tests/technical-seo.test.mjs']
+  const nepalNew = ['src/data/nepalRetreat.js',
+    'src/pages/retreats/NepalInnerHarmony.jsx', 'src/pages/retreats/nepal-inner-harmony.css', 'tests/nepal-retreat.test.mjs', 'src/data/nepalImages.js']
+  const approvedPhotoWidths = { 'acrylic-painting': 1086, 'himalayan-sunrise': 1280 }
+  nepalNew.push(...Object.entries(approvedPhotoWidths).flatMap(([name, max]) => [480, 768, max].map(width => `public/images/retreats/nepal/${name}-${width}.webp`)))
+  nepalNew.push('public/images/retreats/nepal/phewa-lake-768.webp') // Existing approved hub card photograph.
+  // Owner-authorised editorial photo variants; retain exact scope protection.
+  nepalNew.push(...["public/images/retreats/nepal/editorial/phewa-lake-cinematic-768.webp", "public/images/retreats/nepal/editorial/phewa-lake-cinematic-1440.webp", "public/images/retreats/nepal/editorial/phewa-lake-cinematic-1920.webp", "public/images/retreats/nepal/editorial/annapurna-lake-reflection-480.webp", "public/images/retreats/nepal/editorial/annapurna-lake-reflection-768.webp", "public/images/retreats/nepal/editorial/annapurna-lake-reflection-1280.webp", "public/images/retreats/nepal/editorial/kathmandu-living-heritage-480.webp", "public/images/retreats/nepal/editorial/kathmandu-living-heritage-768.webp", "public/images/retreats/nepal/editorial/kathmandu-living-heritage-1280.webp", "public/images/retreats/nepal/editorial/boudhanath-living-traditions-480.webp", "public/images/retreats/nepal/editorial/boudhanath-living-traditions-768.webp", "public/images/retreats/nepal/editorial/boudhanath-living-traditions-1280.webp", "public/images/retreats/nepal/editorial/pashupatinath-evening-aarti-480.webp", "public/images/retreats/nepal/editorial/pashupatinath-evening-aarti-800.webp", "public/images/retreats/nepal/editorial/pokhara-lakeside-boats-480.webp", "public/images/retreats/nepal/editorial/pokhara-lakeside-boats-768.webp", "public/images/retreats/nepal/editorial/pokhara-lakeside-boats-1280.webp", "public/images/retreats/nepal/editorial/nepali-kitchen-traditions-480.webp", "public/images/retreats/nepal/editorial/nepali-kitchen-traditions-768.webp", "public/images/retreats/nepal/editorial/nepali-kitchen-traditions-1024.webp", "public/images/retreats/nepal/editorial/swayambhunath-sacred-detail-480.webp", "public/images/retreats/nepal/editorial/swayambhunath-sacred-detail-768.webp", "public/images/retreats/nepal/editorial/swayambhunath-sacred-detail-1280.webp", "public/images/retreats/nepal/editorial/patan-heritage-panorama-768.webp", "public/images/retreats/nepal/editorial/patan-heritage-panorama-1280.webp", "public/images/retreats/nepal/editorial/patan-heritage-panorama-1920.webp", "public/images/retreats/nepal/editorial/kathmandu-prayer-wheels-480.webp", "public/images/retreats/nepal/editorial/kathmandu-prayer-wheels-768.webp"])
+  assert.deepEqual(currentChanges.filter(path => !wellnessTests.includes(path) && !nepalNew.includes(path)).sort(), [...wellnessSources, ...nepalTracked].sort())
+  const sourceFiles = [...new Set([...currentChanges, ...untrackedFiles])].filter(path => !path.startsWith('local-review/nepal/'))
+  assert.deepEqual(sourceFiles.sort(), [...wellnessSources, ...wellnessTests, ...nepalTracked, ...nepalNew].sort())
   for (const path of ['src/pages/BlogPost.jsx', 'src/components/GlobalNav.jsx', 'public/favicon.svg']) {
     assert.equal(digest(source(path)), digest(git('show', `${published}:${path}`).replace(/\r\n/g, '\n')), path)
   }

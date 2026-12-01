@@ -84,7 +84,7 @@ try {
   await writeFile(new URL('404.html', outputDirectory),
     makePrototypeHTML(shell, renderPrototype('/seo-test-unknown-page', true), [], true, target))
   await writeFile(new URL('prerender-manifest.json', outputDirectory), JSON.stringify(captured, null, 2) + '\n')
-  console.log(`31-page ${target} prerender written to ${values.output}; assets and branded 404 included.`)
+  console.log(`32-page ${target} prerender written to ${values.output}; assets and branded 404 included.`)
 } finally {
   await server.close()
 }

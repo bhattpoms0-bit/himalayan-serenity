@@ -85,10 +85,10 @@ test('valid concrete routes and article URLs take precedence over the Not Found 
   assert.equal(matchRoutes(routes, '/contact?expedition=Adi%20Kailash')[0].route.path, '/contact')
 })
 
-test('sitemap has 31 unique production URLs, every article, and no legacy entries', () => {
+test('sitemap has 32 unique production URLs, every article, and no legacy entries', () => {
   const xml = read('public/sitemap.xml')
   const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1])
-  assert.equal(urls.length, 31)
+  assert.equal(urls.length, 32)
   assert.equal(new Set(urls).size, urls.length)
   for (const url of urls) {
     const parsed = new URL(url)
