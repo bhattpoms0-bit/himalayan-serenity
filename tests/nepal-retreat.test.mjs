@@ -27,7 +27,7 @@ test('Nepal registration prevents concurrent submissions and repeat success', as
   let release; const app = mount('success', new Promise(r => { release = r })); const first = app.make()({ preventDefault() {} }); await app.make()({ preventDefault() {} }); assert.equal(app.calls.length, 1); release(); await first; await app.make('success')({ preventDefault() {} }); assert.equal(app.calls.length, 1)
 })
 test('Nepal route has exactly seven days and six overnights in the correct sequence', () => {
-  assert.equal(retreat.days.length, 7); assert.deepEqual(retreat.days.map(d => d.stay), ['Kathmandu Valley', 'Kathmandu Valley', 'Pokhara', 'Pokhara', 'Pokhara', 'Kathmandu Valley', null]); assert.equal(retreat.days.filter(d => d.meals.includes('Breakfast')).length, 6); assert.equal(retreat.days.filter(d => d.meals.includes('lunch')).length, 5); assert.equal(retreat.days.filter(d => /dinner/i.test(d.meals)).length, 6)
+  assert.equal(retreat.days.length, 7); assert.deepEqual(retreat.days.map(d => d.stay), ['Kathmandu Valley', 'Kathmandu Valley', 'Pokhara', 'Pokhara', 'Kathmandu Valley', 'Kathmandu Valley', null]); assert.equal(retreat.days.filter(d => d.meals.includes('Breakfast')).length, 6); assert.equal(retreat.days.filter(d => d.meals.includes('lunch')).length, 5); assert.equal(retreat.days.filter(d => /dinner/i.test(d.meals)).length, 6)
 })
 test('Nepal initial HTML has one H1, exact canonical, proposed status and bounded TouristTrip', () => {
   assert.equal((html.match(/<h1\b/g) || []).length, 1); assert.match(html, /<link rel="canonical" href="https:\/\/www.himalayanserenitytravel.com\/retreats\/nepal-inner-harmony"/); assert.ok(html.includes(retreat.notice)); const schemas = [...html.matchAll(/<script type="application\/ld\+json" data-useseo-schema>(.*?)<\/script>/g)].map(m => JSON.parse(m[1])); assert.equal(schemas.length, 1); assert.equal(schemas[0]['@type'], 'TouristTrip'); assert.equal(schemas[0].itinerary.itemListElement.length, 7); assert.doesNotMatch(JSON.stringify(schemas), /Offer|Product|InStock|price|rating|review|startDate|endDate/)
@@ -35,9 +35,34 @@ test('Nepal initial HTML has one H1, exact canonical, proposed status and bounde
 test('Nepal form has accessible labels, planning notice, provider classification and existing privacy', () => {
   for (const name of ['name', 'email', 'country', 'season', 'travellers', 'message']) { assert.ok(html.includes(`for="nepal-${name}"`)); assert.ok(html.includes(`id="nepal-${name}"`)) }; assert.match(html, /aria-describedby="nepal-form-notice"/); assert.match(html, /No place reserved/); assert.match(source, /<EnquiryPrivacy/); assert.doesNotMatch(source, /trackEnquiry|gtag|dataLayer|utils\/consent|window\.open/); assert.match(source, /No departure is guaranteed/)
 })
-test('Day 5 materials, conditional Aarti, Swayambhunath and music remain qualified', () => {
-  assert.match(retreat.days[4].items.join(' '), /Canvas, acrylic paints and brushes/); assert.match(retreat.days[4].items.join(' '), /No previous painting experience/); assert.match(retreat.days[1].note, /actual Aarti schedule/); assert.match(retreat.days[5].note, /conditional, not guaranteed/); assert.match(retreat.days[5].note, /performer and venue remain subject/)
+test('Day 5 protects flight contingency; Day 6 hosts Kathmandu painting and farewell', () => {
+  const day5 = retreat.days[4], day6 = retreat.days[5]
+  assert.equal(day5.title, 'Return to the Valley'); assert.equal(day5.location, 'Pokhara to Kathmandu')
+  assert.match(day5.items.join(' '), /Optional guided Swayambhunath/); assert.match(day5.note, /flight delays/)
+  assert.match(day5.note, /conditional, not guaranteed/); assert.doesNotMatch(JSON.stringify(day5), /painting|workshop|farewell/i)
+  assert.equal(day6.title, 'The Art of Stillness'); assert.equal(day6.location, 'Kathmandu')
+  assert.match(day6.items.join(' '), /Kathmandu-based teacher/); assert.match(day6.items.join(' '), /composition, sketching and colour mixing/)
+  assert.match(day6.items.join(' '), /Canvas, acrylic paints and brushes/); assert.match(day6.items.join(' '), /No previous painting experience/)
+  assert.match(day6.items.join(' '), /Closing reflection circle.*proposed live Nepali acoustic music and farewell dinner/)
+  assert.match(day6.note, /owner has identified/); assert.match(day6.note, /remain subject to confirmation/)
+  assert.match(day6.note, /performer and venue remain subject/); assert.match(retreat.days[1].note, /actual Aarti schedule/)
+  assert.doesNotMatch(JSON.stringify(day6), /Swayambhunath|Phewa Lake|lakeside/)
 })
+
+test('Four Kathmandu nights, two Pokhara nights, workshop copy and images agree', () => {
+  assert.equal(retreat.days.filter(d => d.stay === 'Kathmandu Valley').length, 4)
+  assert.equal(retreat.days.filter(d => d.stay === 'Pokhara').length, 2)
+  assert.ok(retreat.included.includes('Day 6 guided acrylic painting workshop in Kathmandu with canvas and materials.'))
+  assert.match(retreat.highlights[4][1], /Day 6 in Kathmandu/)
+  assert.match(retreat.practical.at(-1)[1], /Day 6 acrylic painting workshop in Kathmandu/)
+  assert.match(source, /images.cooking, images.heritage, images.painting, images.sunrise/)
+  assert.match(html, /4 proposed nights/); assert.match(html, /2 proposed nights/)
+  assert.doesNotMatch(source + JSON.stringify(retreat), /Day 5[^.<]*?(?:painting|Creativity)|Nights 3, 4 (?:and|&amp;) 5/)
+  const schema = JSON.parse(html.match(/<script type="application\/ld\+json" data-useseo-schema>(.*?)<\/script>/)[1])
+  assert.equal(schema.itinerary.itemListElement[4].name, 'Day 5 \u2014 Return to the Valley: Pokhara to Kathmandu')
+  assert.equal(schema.itinerary.itemListElement[5].name, 'Day 6 \u2014 The Art of Stillness: Kathmandu')
+})
+
 test('New route and sitemap are unique; social card exists; no unverified destination photo paths', () => {
   assert.equal((readFileSync('src/App.jsx','utf8').match(/path="\/retreats\/nepal-inner-harmony"/g)||[]).length,1); assert.equal((readFileSync('public/sitemap.xml','utf8').match(/\/retreats\/nepal-inner-harmony</g)||[]).length,1); assert.ok(readFileSync('public' + images.sunrise.src).length>1000); assert.doesNotMatch(source, /https:\/\/(?:images\.|unsplash)/)
 })
@@ -83,13 +108,12 @@ test('Nepal image loading and planning context are preserved in initial HTML', (
   assert.match(html,/Upcoming Nepal Retreat/)
 })
 
-test('Visual enhancement preserves the approved itinerary data, submission handler and SEO initializer exactly', () => {
+test('Itinerary refinement preserves the submission handler, SEO initializer and social image exactly', () => {
   const digest=value=>createHash('sha256').update(value).digest('hex')
   const handlerStart=source.indexOf('  const handleSubmit ='), handlerEnd=source.indexOf('\n  return <div',handlerStart)
   const seoStart=source.indexOf('  useSEO({'), seoEnd=source.indexOf('\n  const [form',seoStart)
   assert.equal(digest(source.slice(handlerStart,handlerEnd)), '614b35ac5539facbb63f19346e579e9dc59fad16ef1e998d11198814557f495c')
   assert.equal(digest(source.slice(seoStart,seoEnd)), '2b434f5a4a340b92a7246d506e6d3cb17ad1f4ed29a49c0659a5bcd768d22a5c')
-  assert.equal(digest(readFileSync('src/data/nepalRetreat.js')), '9b7fd14afc037f728502e1a73dc3f0dde77de06b92ab293558f5eb1db74fa3e5')
   assert.equal(images.sunrise.src, '/images/retreats/nepal/himalayan-sunrise-1280.webp', 'existing social metadata image is preserved')
 })
 
@@ -113,4 +137,16 @@ test('All seven mobile/tablet days reset desktop column placement, including eve
   for(const width of [390,768]) for(let day=1;day<=7;day++) for(const kind of ['nepal-day-copy','nepal-day-visual']) assert.equal(column(width,day,kind),'auto',`${width}px day ${day} ${kind}`)
   assert.equal(column(1440,1,'nepal-day-visual'),'1'); assert.equal(column(1440,1,'nepal-day-copy'),'2')
   assert.equal(column(1440,2,'nepal-day-visual'),'2'); assert.equal(column(1440,2,'nepal-day-copy'),'1')
+})
+
+
+test('N1.1 preserves approved photography, hero, grid, other days and experience themes', () => {
+  const baseline = path => execFileSync('git', ['show', `b2c8ac75b46108a4729fd9b00ddc8bee2c96473f:${path}`], { encoding: 'utf8' }).replace(/\r\n/g, '\n')
+  const original = JSON.parse(baseline('src/data/nepalRetreat.js').split(' = ')[1])
+  for (const index of [0, 1, 2, 3, 6]) assert.deepEqual(retreat.days[index], original.days[index])
+  assert.deepEqual(retreat.highlights.map(h => h[0]), original.highlights.map(h => h[0]))
+  for (const path of ['src/data/nepalImages.js', 'src/pages/retreats/nepal-inner-harmony.css', 'public/sitemap.xml']) assert.equal(readFileSync(path, 'utf8').replace(/\r\n/g, '\n'), baseline(path))
+  const oldPage = baseline('src/pages/retreats/NepalInnerHarmony.jsx')
+  const hero = text => text.slice(text.indexOf('<header className="nepal-hero">'), text.indexOf('</header>'))
+  assert.equal(hero(source), hero(oldPage))
 })
