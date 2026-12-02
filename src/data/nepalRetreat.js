@@ -54,30 +54,32 @@ export const NEPAL_RETREAT = {
       "note": "The community host and programme remain subject to supplier confirmation."
     },
     {
-      "title": "The Art of Stillness",
-      "location": "Phewa Lake / Pokhara region",
-      "stay": "Pokhara",
-      "meals": "Breakfast, lunch and dinner",
-      "items": [
-        "Morning yoga, breathwork and breakfast.",
-        "Proposed local-artist-led acrylic painting workshop: observation, sketching, colour mixing and painting on canvas.",
-        "No previous painting experience is required. Canvas, acrylic paints and brushes are proposed inclusions.",
-        "Lunch and free time, followed by evening meditation, journaling and dinner."
-      ],
-      "note": "The artist, workshop setting and arrangements remain subject to supplier confirmation."
-    },
-    {
-      "title": "Kathmandu, Music & Meaning",
+      "title": "Return to the Valley",
       "location": "Pokhara to Kathmandu",
       "stay": "Kathmandu Valley",
       "meals": "Breakfast, lunch and dinner",
       "items": [
-        "Breakfast and scheduled domestic return flight.",
-        "Proposed transfer to Kathmandu accommodation, lunch and rest.",
-        "Optional Swayambhunath visit when flight timing and accessibility permit.",
-        "Closing reflection circle, proposed live traditional Nepali acoustic music and farewell dinner."
+        "Breakfast and transfer to Pokhara Airport for the scheduled return flight to Kathmandu.",
+        "Proposed private transfer and accommodation check-in, lunch and relaxation.",
+        "Optional guided Swayambhunath visit, only if flight timing and accessibility permit.",
+        "Quiet evening and dinner."
       ],
-      "note": "Swayambhunath is conditional, not guaranteed. Flights depend on weather and airline operations; the performer and venue remain subject to supplier confirmation."
+      "note": "Day 5 remains relaxed to allow for flight delays. Swayambhunath is conditional, not guaranteed. Flights and transfers depend on weather and airline operations."
+    },
+    {
+      "title": "The Art of Stillness",
+      "location": "Kathmandu",
+      "stay": "Kathmandu Valley",
+      "meals": "Breakfast, lunch and dinner",
+      "items": [
+        "Gentle morning yoga, breath awareness and breakfast.",
+        "Proposed private acrylic painting session with a Kathmandu-based teacher: observation, composition, sketching and colour mixing.",
+        "Beginner-friendly guided acrylic painting on canvas, inspired by Nepal’s Himalayan landscapes, culture and natural beauty.",
+        "No previous painting experience is required. Canvas, acrylic paints and brushes are proposed inclusions.",
+        "Lunch, personal time and optional relaxation.",
+        "Closing reflection circle, proposed live Nepali acoustic music and farewell dinner."
+      ],
+      "note": "The owner has identified a Kathmandu-based painting teacher; teacher availability, the final session, venue and operating arrangements remain subject to confirmation. The music performer and venue remain subject to supplier confirmation."
     },
     {
       "title": "Carry the Calm Home",
@@ -110,17 +112,17 @@ export const NEPAL_RETREAT = {
     ],
     [
       "Acrylic Painting with a Local Artist",
-      "A proposed beginner-friendly workshop on Day 5, with canvas, acrylic paints and brushes."
+      "A proposed beginner-friendly workshop on Day 6 in Kathmandu, with canvas, acrylic paints and brushes."
     ]
   ],
   "included": [
-    "Six nights of proposed twin-sharing boutique accommodation.",
+    "Six nights of proposed twin-sharing boutique accommodation: four in Kathmandu Valley and two in Pokhara.",
     "Six breakfasts, five lunches and six dinners.",
     "Gentle yoga, pranayama and meditation sessions.",
-    "Day 5 guided acrylic painting workshop and materials.",
+    "Day 6 guided acrylic painting workshop in Kathmandu with canvas and materials.",
     "Boudhanath and Pashupatinath cultural visits.",
     "Proposed Day 2 Bagmati evening Aarti experience.",
-    "Pokhara cultural cooking experience.",
+    "Day 4 Nepali cultural cooking experience in Pokhara.",
     "Kathmandu–Pokhara return domestic flights.",
     "Proposed airport transfers and local transport.",
     "Scheduled admissions and English-speaking guides.",
@@ -161,7 +163,7 @@ export const NEPAL_RETREAT = {
     ],
     [
       "Painting & responsible travel",
-      "The proposed workshop welcomes beginners and includes materials. Respect local hosts, reduce waste and support local makers; all hosts and facilitators remain unconfirmed."
+      "The proposed Day 6 acrylic painting workshop in Kathmandu welcomes beginners and includes canvas and materials. The owner has identified a Kathmandu-based teacher; availability, venue and final arrangements still require confirmation. Respect local hosts, reduce waste and support local makers."
     ]
   ]
 }

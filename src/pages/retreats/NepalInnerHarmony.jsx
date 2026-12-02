@@ -19,7 +19,7 @@ const schema = {
   })) },
 }
 const highlightImages = [images.sunrise, images.sacred, images.lake, images.cooking, images.painting]
-const dayImages = [images.arrival, images.sacred, images.lake, images.cooking, images.painting, images.heritage, images.sunrise]
+const dayImages = [images.arrival, images.sacred, images.lake, images.cooking, images.heritage, images.painting, images.sunrise]
 
 function RetreatPhoto({ photo, sizes, hero = false, className = '' }) {
   const image = <img src={photo.src} srcSet={photo.srcSet} sizes={sizes} width={photo.width} height={photo.height}
@@ -90,16 +90,16 @@ export default function NepalInnerHarmony() {
           <p>Alongside our signature Kumaon retreats, this supplementary international journey explores Kathmandu Valley and Pokhara. The programme is under development; no departure, accommodation or supplier is confirmed.</p>
         </div><figure className="nepal-quiet-frame"><RetreatPhoto photo={images.quiet} sizes="(max-width: 700px) calc(100vw - 40px), 400px" /><figcaption>A quieter rhythm, rooted in living traditions.</figcaption></figure></div>
         <figure className="nepal-journey-photo"><RetreatPhoto photo={images.valley} sizes="(max-width: 1208px) calc(100vw - 48px), 1160px" /><figcaption>Living heritage in the Kathmandu Valley. The programme and arrangements remain proposed.</figcaption></figure>
-        <ol className="nepal-route"><li>Kathmandu Valley<span>Nights 1 &amp; 2 · Arrival &amp; sacred culture</span></li><li>Pokhara<span>Nights 3, 4 &amp; 5 · Lakeside wellness &amp; creativity</span></li><li>Kathmandu Valley<span>Night 6 · Reflection &amp; farewell</span></li></ol>
+        <ol className="nepal-route"><li>Kathmandu Valley<span>Nights 1 &amp; 2 · Arrival &amp; sacred culture</span></li><li>Pokhara<span>Nights 3 &amp; 4 · Lakeside wellness &amp; cooking</span></li><li>Kathmandu Valley<span>Nights 5 &amp; 6 · Painting, reflection &amp; farewell</span></li></ol>
       </section>
       <section id="experiences" className="nepal-band" aria-labelledby="highlights-title"><div className="nepal-wrap nepal-section">
         <p className="nepal-eyebrow">The Retreat Experience</p><h2 id="highlights-title">Culture, Quiet &amp; Creative Expression</h2>
         <div className="nepal-highlights">{retreat.highlights.map(([title, copy], index) => <article key={title}><RetreatPhoto photo={highlightImages[index]} sizes="(max-width: 560px) calc(100vw - 40px), (max-width: 900px) calc((100vw - 104px) / 2), 362px" className="nepal-highlight-photo" /><h3>{title}</h3><p>{copy}</p></article>)}</div>
       </div></section>
-      <section className="nepal-section nepal-wrap nepal-signature" aria-labelledby="signature-title"><figure><RetreatPhoto photo={images.painting} sizes="(max-width: 700px) calc(100vw - 40px), 55vw" /><figcaption>Creative expression in Nepal · Proposed workshop, artist to be confirmed</figcaption></figure><div><p className="nepal-eyebrow">Day 5 · Mindful Creativity</p><h2 id="signature-title">The Art of Stillness</h2><p>A proposed local-artist-led acrylic painting workshop: time to observe, sketch, explore colour and create on canvas.</p><p>No previous painting experience is required. Canvas, acrylic paints and brushes are proposed inclusions.</p><a className="nepal-text-link" href="#itinerary">Explore the seven-day journey</a></div></section>
+      <section className="nepal-section nepal-wrap nepal-signature" aria-labelledby="signature-title"><figure><RetreatPhoto photo={images.painting} sizes="(max-width: 700px) calc(100vw - 40px), 55vw" /><figcaption>Creative inspiration from Nepal · Proposed Kathmandu workshop; teacher availability and venue to be confirmed</figcaption></figure><div><p className="nepal-eyebrow">Day 6 · Kathmandu · Mindful Creativity</p><h2 id="signature-title">The Art of Stillness</h2><p>A proposed private acrylic painting workshop with a Kathmandu-based teacher: time to observe, explore composition, sketch, mix colour and create on canvas. The owner has identified the teacher; availability, venue and final arrangements still require confirmation.</p><p>No previous painting experience is required. Canvas, acrylic paints and brushes are proposed inclusions.</p><a className="nepal-text-link" href="#itinerary">Explore the seven-day journey</a></div></section>
       <section id="itinerary" className="nepal-section nepal-wrap" aria-labelledby="itinerary-title">
         <p className="nepal-eyebrow">Seven Days, A Gentler Rhythm</p><h2 id="itinerary-title">Your Proposed Journey, Day by Day</h2>
-        <p>7 days / 6 nights: Kathmandu Valley on Nights 1, 2 and 6; Pokhara on Nights 3, 4 and 5. The sequence may change with flight operations, weather, access and supplier availability.</p>
+        <p>7 days / 6 nights: Kathmandu Valley on Nights 1, 2, 5 and 6 (4 proposed nights); Pokhara on Nights 3 and 4 (2 proposed nights). The sequence may change with flight operations, weather, access and supplier availability.</p>
         <p className="nepal-photo-context">Photographs offer a sense of place and experience; they do not identify confirmed accommodation, hosts, artists or a retreat departure.</p>
         <div className="nepal-days">{retreat.days.map((day, index) => <article key={day.title} className="nepal-day">
           <figure className="nepal-day-visual"><RetreatPhoto photo={dayImages[index]} sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1200px) 47vw, 560px" className="nepal-day-photo" /></figure>
@@ -109,7 +109,7 @@ export default function NepalInnerHarmony() {
       </section>
       <section id="stays" className="nepal-band" aria-labelledby="stays-title"><div className="nepal-wrap nepal-section">
         <p className="nepal-eyebrow">Where You Rest</p><h2 id="stays-title">Your Stay, Thoughtfully Curated</h2>
-        <div className="nepal-columns"><article><h3>Kathmandu Valley</h3><p className="nepal-eyebrow">Nights 1, 2 &amp; 6</p><p>Intimate, heritage-inspired boutique accommodation, with comfort and space for quiet reflection.</p></article><article><h3>Pokhara</h3><p className="nepal-eyebrow">Nights 3, 4 &amp; 5</p><p>Comfortable garden or lakeside boutique accommodation suited to wellness sessions and a sheltered painting workshop.</p></article></div>
+        <div className="nepal-columns"><article><h3>Kathmandu Valley</h3><p className="nepal-eyebrow">4 proposed nights · Nights 1, 2, 5 &amp; 6</p><p>Intimate, heritage-inspired boutique accommodation, with comfort and space for quiet reflection.</p></article><article><h3>Pokhara</h3><p className="nepal-eyebrow">2 proposed nights · Nights 3 &amp; 4</p><p>Comfortable garden or lakeside boutique accommodation suited to wellness sessions and quiet relaxation.</p></article></div>
         <p>Accommodation is proposed and subject to final supplier confirmation. No specific hotel has been contracted or allocated.</p>
       </div></section>
       <section className="nepal-section nepal-wrap" aria-labelledby="included-title">
