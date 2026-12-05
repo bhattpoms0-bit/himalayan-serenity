@@ -7,6 +7,7 @@ import BrandPromise from '../components/BrandPromise'
 import Packages from '../components/Packages'
 import CTASection from '../components/CTASection'
 import Footer from '../components/Footer'
+import { NEPAL_IMAGES } from '../data/nepalImages'
 import { RetreatPrice } from '../components/RetreatDetails'
 import { PANCHACHULI_WELLNESS, WOMENS_SACRED_HIMALAYA, retreatCardMeta } from '../data/retreats'
 
@@ -106,28 +107,35 @@ export default function Home() {
                 </div>
               </Link>
 
-              {/* Card 3 — Borderlands (centered on tablet) */}
+              {/* Card 3 — Nepal Coming Soon (centered on tablet) */}
               <div className="md:col-span-2 lg:col-span-1">
-                <div className="md:w-1/2 md:mx-auto lg:w-full">
-                  <Link to="/retreats/borderlands-himalaya" className="no-underline group">
+                <div className="md:w-1/2 md:mx-auto lg:w-full h-full">
+                  <Link to="/retreats/nepal-inner-harmony" className="no-underline group block h-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-gold focus-visible:outline-offset-4 rounded-2xl">
                     <div className="bg-[#0a1a0a] border border-[#1D9E75]/10 rounded-2xl h-full flex flex-col overflow-hidden hover:border-[#1D9E75]/30 transition-colors duration-200">
                       <img
-                        src="/images/retreats/borderlands/kumaon-himalaya-luxury-retreat-sunrise-view.webp"
-                        alt="Kumaon Himalaya luxury retreat sunrise view, Borderlands of the Himalaya cultural journey"
+                        src={NEPAL_IMAGES.hero.src}
+                        srcSet={NEPAL_IMAGES.hero.srcSet}
+                        sizes="(min-width: 1280px) 384px, (min-width: 1024px) calc((100vw - 128px) / 3), (min-width: 768px) calc((100vw - 64px) / 2), calc(100vw - 40px)"
+                        alt={NEPAL_IMAGES.hero.alt}
                         loading="lazy"
+                        decoding="async"
                         className="w-full object-cover"
                         style={{ height: 220, objectPosition: 'center' }}
                       />
                       <div className="flex flex-col flex-1 p-7">
-                        <span className="inline-block self-start text-xs rounded-full px-3 py-1 mb-4 bg-purple-900/30 text-purple-300">
-                          Ultra Premium
+                        <span className="inline-block self-start text-xs rounded-full px-3 py-1 mb-4 bg-brand-gold/10 text-brand-gold">
+                          COMING SOON
                         </span>
                         <h3 className="font-serif text-[#f0ece4] text-xl mb-2">
-                          The Borderlands of the Himalaya
+                          Nepal — The Art of Inner Harmony
                         </h3>
-                        <p className="text-[#f0ece4]/50 text-sm mb-3">Johar Valley · Abbott Mount · Kasar Devi · Lohaghat</p>
-                        <p className="text-[#f0ece4]/60 text-sm mb-6">Myths · Mountains · Ancient Trade Routes · Signature experiences</p>
-                        <p className="text-[#e07b2a] font-medium mt-auto">From €1,800 per person</p>
+                        <p className="text-[#f0ece4]/70 text-sm leading-relaxed mb-3">7 Days / 6 Nights<br />Kathmandu · Pokhara · Nepal</p>
+                        <p className="text-[#f0ece4]/60 text-sm mb-3">Gentle wellness · Sacred traditions · Nepali culture · Acrylic painting</p>
+                        <p className="text-[#f0ece4]/70 text-sm mb-3">Upcoming retreat · Dates to be announced</p>
+                        <div className="mt-auto">
+                          <span data-floating-avoid className="inline-flex items-center min-h-11 text-brand-gold text-sm group-hover:underline underline-offset-4">Discover the Retreat →</span>
+                          <p className="text-[#f0ece4]/60 text-xs leading-relaxed mt-2">Be among the first to experience an unforgettable journey to Nepal. Register your interest today — no payment required.</p>
+                        </div>
                       </div>
                     </div>
                   </Link>

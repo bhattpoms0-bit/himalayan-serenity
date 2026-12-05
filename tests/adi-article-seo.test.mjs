@@ -171,10 +171,10 @@ test('C2 remains published intact; only the authorised follow-up source and regr
   const wellnessTests = ['tests/adi-article-seo.test.mjs', 'tests/prototype-seo.check.mjs', 'tests/seo-content-consistency.test.mjs']
   const currentChanges = git('diff', '--name-only', '-z', wellnessBaseline).split('\0').filter(Boolean)
   // Phase N1 adds one retreat; retain historical C2 assertions and an exact scope allowlist.
-  const nepalTracked = ['public/sitemap.xml', 'scripts/build-prerender.mjs', 'scripts/build-prototype.mjs',
+  const nepalTracked = ['src/pages/Home.jsx', 'public/sitemap.xml', 'scripts/build-prerender.mjs', 'scripts/build-prototype.mjs',
     'scripts/prototype-routes.mjs', 'src/App.jsx', 'src/pages/InternationalRetreats.jsx',
     'tests/build-environments.check.mjs', 'tests/technical-seo.test.mjs']
-  const nepalNew = ['src/data/nepalRetreat.js',
+  const nepalNew = ['tests/homepage-featured.test.mjs', 'src/data/nepalRetreat.js',
     'src/pages/retreats/NepalInnerHarmony.jsx', 'src/pages/retreats/nepal-inner-harmony.css', 'tests/nepal-retreat.test.mjs', 'src/data/nepalImages.js']
   const approvedPhotoWidths = { 'acrylic-painting': 1086, 'himalayan-sunrise': 1280 }
   nepalNew.push(...Object.entries(approvedPhotoWidths).flatMap(([name, max]) => [480, 768, max].map(width => `public/images/retreats/nepal/${name}-${width}.webp`)))
