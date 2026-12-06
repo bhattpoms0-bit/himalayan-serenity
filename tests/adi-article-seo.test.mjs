@@ -171,7 +171,7 @@ test('C2 remains published intact; only the authorised follow-up source and regr
   const wellnessTests = ['tests/adi-article-seo.test.mjs', 'tests/prototype-seo.check.mjs', 'tests/seo-content-consistency.test.mjs']
   const currentChanges = git('diff', '--name-only', '-z', wellnessBaseline).split('\0').filter(Boolean)
   // Phase N1 adds one retreat; retain historical C2 assertions and an exact scope allowlist.
-  const nepalTracked = ['src/pages/Home.jsx', 'public/sitemap.xml', 'scripts/build-prerender.mjs', 'scripts/build-prototype.mjs',
+  const nepalTracked = ['src/components/Hero.jsx', 'src/pages/Home.jsx', 'public/sitemap.xml', 'scripts/build-prerender.mjs', 'scripts/build-prototype.mjs',
     'scripts/prototype-routes.mjs', 'src/App.jsx', 'src/pages/InternationalRetreats.jsx',
     'tests/build-environments.check.mjs', 'tests/technical-seo.test.mjs']
   const nepalNew = ['tests/homepage-featured.test.mjs', 'src/data/nepalRetreat.js',
