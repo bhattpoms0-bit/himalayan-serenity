@@ -115,7 +115,9 @@ test('comparison states 2026 closure and distinguishes future government KMY fro
 test('wellness hierarchy, approved prices, routes, dates, provisional notices and programme data remain unchanged', () => {
   for (const path of ['src/pages/Home.jsx', 'src/data/retreats.js', 'src/components/RetreatDetails.jsx', 'src/components/Hero.jsx']) {
     const protectedContent = text => path === 'src/pages/Home.jsx' ? text.replace(/import \{ NEPAL_IMAGES \} from '[^']+'\n/, '').replace(/              \{\/\* Card 3[\s\S]*?(?=\n\n            <\/div>)/, '') : text
-    assert.equal(protectedContent(read(path)), protectedContent(old(path)), path)
+    // Owner-approved hero destination copy; all surrounding source stays frozen.
+    const protectedHero = text => path === 'src/components/Hero.jsx' ? text.replace('KUMAON HIMALAYA, INDIA · NEPAL', 'KUMAON HIMALAYA, INDIA').replace('culture in Uttarakhand, India, and Nepal.', 'culture in Uttarakhand, India.') : text
+    assert.equal(protectedHero(protectedContent(read(path))), protectedHero(protectedContent(old(path))), path)
   }
   const hubPath = 'src/pages/InternationalRetreats.jsx'
   const hub = read(hubPath)

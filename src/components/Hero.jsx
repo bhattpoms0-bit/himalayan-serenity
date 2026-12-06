@@ -12,9 +12,9 @@ export default function Hero() {
       <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#090909]/70 via-transparent to-[#090909]/20" />
       <div className="relative z-10 max-w-7xl mx-auto w-full px-6 sm:px-8 lg:px-10">
         <div data-floating-avoid className="max-w-3xl">
-          <p className="font-sans text-brand-gold text-[10px] sm:text-xs uppercase tracking-[0.16em] leading-relaxed mb-6 lg:mb-5">HIMALAYAN SERENITY · KUMAON HIMALAYA, INDIA</p>
+          <p className="font-sans text-brand-gold text-[10px] sm:text-xs uppercase tracking-[0.16em] leading-relaxed mb-6 lg:mb-5">HIMALAYAN SERENITY · KUMAON HIMALAYA, INDIA · NEPAL</p>
           <h1 id="home-hero-title" className="font-serif text-brand-cream text-[clamp(2.65rem,6vw,5.4rem)] lg:text-[clamp(2.65rem,5vw,4.5rem)] leading-[1.08] tracking-[-0.025em] mb-7 lg:mb-6">Wellness Journeys Rooted in the Himalayas</h1>
-          <p className="font-sans text-brand-cream-muted text-base sm:text-lg leading-relaxed max-w-xl mb-9 lg:mb-7">Reconnect through intimate yoga retreats, mindful mountain experiences and authentic Himalayan culture in Uttarakhand, India.</p>
+          <p className="font-sans text-brand-cream-muted text-base sm:text-lg leading-relaxed max-w-xl mb-9 lg:mb-7">Reconnect through intimate yoga retreats, mindful mountain experiences and authentic Himalayan culture in Uttarakhand, India, and Nepal.</p>
           <div className="flex flex-col sm:flex-row items-stretch sm:items-start gap-4">
             <Link data-floating-avoid to="/international-retreats" className="min-h-12 rounded px-6 py-4 bg-brand-gold text-brand-dark text-center font-sans text-sm font-semibold hover:bg-brand-gold-light transition-colors">Explore Wellness Retreats</Link>
             <Link data-floating-avoid to="/experiences" className="min-h-12 rounded px-6 py-4 border border-brand-cream/50 text-brand-cream bg-black/20 text-center font-sans text-sm hover:bg-white/10 transition-colors">Discover Sacred Journeys</Link>
